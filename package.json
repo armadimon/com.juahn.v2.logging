@@ -1,0 +1,11 @@
+{
+  "name": "com.juahn.v2.logging",
+  "displayName": "Logging",
+  "author": "armadimon",
+  "version": "0.1.0",
+  "unity": "6000.0",
+  "license": "MIT",
+  "type": "library",
+  "description": "JuahnFrameworkV2 release-safe logger (RLog). Log/LogWarning calls are compiler-stripped in release builds via [Conditional(\"DEBUG_ENABLED\")] for zero-cost logging; LogError/LogException are always kept for crash reporting. Standalone, no dependencies.",
+  "dependencies": {}
+}
