@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics;
 using UDebug = UnityEngine.Debug;
 using Object = UnityEngine.Object;
+using UnityEngine;
 
 namespace Juahn.V2.Logging
 {
@@ -21,25 +22,61 @@ namespace Juahn.V2.Logging
         private const string DEBUG_SYMBOL = "DEBUG_ENABLED";
 
         [Conditional(DEBUG_SYMBOL)]
-        public static void Assert(bool condition, object message)
+        public static new void Assert(bool condition)
+        {
+            UDebug.Assert(condition);
+        }
+
+        [Conditional(DEBUG_SYMBOL)]
+        public static new void Assert(bool condition, Object context)
+        {
+            UDebug.Assert(condition, context);
+        }
+
+        [Conditional(DEBUG_SYMBOL)]
+        public static new void Assert(bool condition, string message)
         {
             UDebug.Assert(condition, message);
         }
 
         [Conditional(DEBUG_SYMBOL)]
-        public static void Log(object message, Object context)
+        public static new void Assert(bool condition, object message, Object context)
+        {
+            UDebug.Assert(condition, message, context);
+        }
+
+        [Conditional(DEBUG_SYMBOL)]
+        public static new void Assert(bool condition, string message, Object context)
+        {
+            UDebug.Assert(condition, message, context);
+        }
+
+        [Conditional(DEBUG_SYMBOL)]
+        public static new void Assert(bool condition, object message)
+        {
+            UDebug.Assert(condition, message);
+        }
+
+        [Conditional(DEBUG_SYMBOL)]
+        public static new void Log(object message, Object context)
         {
             UDebug.Log(message, context);
         }
 
         [Conditional(DEBUG_SYMBOL)]
-        public static void Log(object message)
+        public static new void Log(object message)
         {
             UDebug.Log(message);
         }
 
         [Conditional(DEBUG_SYMBOL)]
-        public static void LogAssertion(object message)
+        public static new void LogAssertion(object message, Object context)
+        {
+            UDebug.LogAssertion(message, context);
+        }
+
+        [Conditional(DEBUG_SYMBOL)]
+        public static new void LogAssertion(object message)
         {
             UDebug.LogAssertion(message);
         }
@@ -75,27 +112,69 @@ namespace Juahn.V2.Logging
         }
 
         [Conditional(DEBUG_SYMBOL)]
-        public static void LogFormat(string format, params object[] args)
+        public static new void LogFormat(Object context, string format, params object[] args)
+        {
+            UDebug.LogFormat(context, format, args);
+        }
+
+        [Conditional(DEBUG_SYMBOL)]
+        public static new void LogFormat(LogType logType, LogOption logOptions, Object context, string format, params object[] args)
+        {
+            UDebug.LogFormat(logType, logOptions, context, format, args);
+        }
+
+        [Conditional(DEBUG_SYMBOL)]
+        public static new void LogFormat(string format, params object[] args)
         {
             UDebug.LogFormat(format, args);
         }
 
         [Conditional(DEBUG_SYMBOL)]
-        public static void LogWarning(object message, Object context)
+        public static new void LogWarning(object message, Object context)
         {
             UDebug.LogWarning(message, context);
         }
 
         [Conditional(DEBUG_SYMBOL)]
-        public static void LogWarning(object message)
+        public static new void LogWarning(object message)
         {
             UDebug.LogWarning(message);
         }
 
         [Conditional(DEBUG_SYMBOL)]
-        public static void LogWarningFormat(string format, params object[] args)
+        public static new void LogWarningFormat(Object context, string format, params object[] args)
+        {
+            UDebug.LogWarningFormat(context, format, args);
+        }
+
+        [Conditional(DEBUG_SYMBOL)]
+        public static new void LogWarningFormat(string format, params object[] args)
         {
             UDebug.LogWarningFormat(format, args);
+        }
+
+        [Conditional(DEBUG_SYMBOL)]
+        public static new void AssertFormat(bool condition, string format, params object[] args)
+        {
+            UDebug.AssertFormat(condition, format, args);
+        }
+
+        [Conditional(DEBUG_SYMBOL)]
+        public static new void AssertFormat(bool condition, Object context, string format, params object[] args)
+        {
+            UDebug.AssertFormat(condition, context, format, args);
+        }
+
+        [Conditional(DEBUG_SYMBOL)]
+        public static new void LogAssertionFormat(string format, params object[] args)
+        {
+            UDebug.LogAssertionFormat(format, args);
+        }
+
+        [Conditional(DEBUG_SYMBOL)]
+        public static new void LogAssertionFormat(Object context, string format, params object[] args)
+        {
+            UDebug.LogAssertionFormat(context, format, args);
         }
     }
 }

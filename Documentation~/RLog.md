@@ -14,14 +14,16 @@ Unity의 `Debug.Log($"...")`는 릴리즈 빌드에서도 **문자열 보간이 
 | `Log`, `Log(msg, context)` | ✓ | 제거됨 |
 | `LogWarning`, `LogWarningFormat` | ✓ | 제거됨 |
 | `LogFormat` | ✓ | 제거됨 |
-| `Assert`, `LogAssertion` | ✓ | 제거됨 |
+| `Assert`, `AssertFormat`, `LogAssertion`, `LogAssertionFormat` | ✓ | 제거됨 |
 | `LogError`, `LogError(msg, context)` | ✗ | **유지** |
 | `LogErrorFormat` | ✗ | **유지** |
 | `LogException`, `LogException(ex, context)` | ✗ | **유지** |
 
 `UnityEngine.Debug` 상속이므로 `RLog.DrawLine`, `RLog.Break` 등 `Debug`의 다른 멤버도 사용 가능.
 
-## API
+컨텍스트를 받는 서식 오버로드에도 같은 호출부 규칙이 적용된다. `LogFormat(LogType, LogOption, …)`은 전달한 심각도에 관계없이 개발용이다. 릴리스에 남길 오류는 `LogErrorFormat`으로 기록한다.
+
+## API 사용 예시
 ```csharp
 public class RLog : UnityEngine.Debug
 {
@@ -30,7 +32,9 @@ public class RLog : UnityEngine.Debug
     [Conditional("DEBUG_ENABLED")] static void LogWarning(object message);
     [Conditional("DEBUG_ENABLED")] static void LogWarning(object message, Object context);
     [Conditional("DEBUG_ENABLED")] static void LogFormat(string format, params object[] args);
+    [Conditional("DEBUG_ENABLED")] static void LogFormat(Object context, string format, params object[] args);
     [Conditional("DEBUG_ENABLED")] static void LogWarningFormat(string format, params object[] args);
+    [Conditional("DEBUG_ENABLED")] static void LogWarningFormat(Object context, string format, params object[] args);
     [Conditional("DEBUG_ENABLED")] static void Assert(bool condition, object message);
     [Conditional("DEBUG_ENABLED")] static void LogAssertion(object message);
 
